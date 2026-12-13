@@ -1,0 +1,32 @@
+# Unity generated folders & project files
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+*.csproj
+*.sln
+*.unityproj
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+*.apk
+*.aab
+*.ipa
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+
+# Unrelated workspace folder
+daily-growth-dashboard/

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shatter Surge — Kır. Sek. Hükmet. | 60 FPS Mobil Arcade</title>
+  <meta name="description" content="Smash Hit ve Ballz mekaniklerini birleştiren, Boss savaşları, Surge Fever ve 1v1 Arena modlarıyla 60 FPS mobil arcade deneyimi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Neon Progress Bar -->
+  <div class="scroll-progress-track">
+    <div id="scroll-progress" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Full-bleed Interactive Perspective Crystal Tunnel Canvas -->
+  <canvas id="tunnel-bg" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphism Navbar -->
+  <header class="navbar">
+    <div class="nav-inner container">
+      <a href="#hero" class="brand">
+        <span class="brand-gem">◆</span>
+        <span class="brand-text">SHATTER <span>SURGE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Ana Menü">
+        <a href="#features" data-i18n="nav_features">Özellikler</a>
+        <a href="#zones" data-i18n="nav_zones">5 Bölge</a>
+        <a href="#demo" data-i18n="nav_demo">Canlı Demo</a>
+        <a href="#arena" data-i18n="nav_arena">Boss &amp; 1v1</a>
+        <a href="#meta" data-i18n="nav_meta">Gelişim</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="btn-sound" class="pill-btn" type="button" title="Ses">♪ <span data-i18n="sound_on">SES</span></button>
+        <button id="btn-lang" class="pill-btn pill-accent" type="button">TR / EN</button>
+        <a href="#download" class="cta-mini" data-i18n="nav_cta">İndir</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge-pill reveal-ready" data-reveal="up">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_badge">v3.0 FULL STUDIO EDITION • 60 FPS MOBİL</span>
+          </div>
+          <h1 class="hero-title" data-reveal="up" data-delay="80">
+            <span data-i18n="hero_t1">KIR.</span>
+            <span class="gradient-text" data-i18n="hero_t2">SEK.</span>
+            <span data-i18n="hero_t3">HÜKMET.</span>
+          </h1>
+          <p class="hero-desc" data-reveal="up" data-delay="160" data-i18n="hero_desc">
+            Smash Hit'in hipnotik cam parçalama akışı, Ballz'un stratejik numaralı blokları, 250m'de bir çıkan Bölge Boss'ları ve canlı 1v1 Arena düellosu tek bir ultra hafif mobil oyunda buluşuyor.
+          </p>
+          <div class="hero-ctas" data-reveal="up" data-delay="240">
+            <a href="#demo" class="btn-primary">
+              <span>▶</span>
+              <span data-i18n="hero_cta_play">TARAYICIDA HEMEN DENE</span>
+            </a>
+            <a href="#download" class="btn-ghost" data-i18n="hero_cta_dl">UNITY PAKETİ &amp; MAĞAZA</a>
+          </div>
+          <div class="hero-stats" data-reveal="up" data-delay="320">
+            <div class="stat-pill">
+              <strong class="counter" data-target="60">60</strong><span>FPS</span>
+              <small data-i18n="stat_fps">Akıcı Performans</small>
+            </div>
+            <div class="stat-pill">
+              <strong class="counter" data-target="5">5</strong><span data-i18n="stat_zones_unit">BÖLGE</span>
+              <small data-i18n="stat_zones">Dinamik Atmosfer</small>
+            </div>
+            <div class="stat-pill">
+              <strong>1v1</strong><span>LAN/AI</span>
+              <small data-i18n="stat_arena">Canlı Sabotaj</small>
+            </div>
+            <div class="stat-pill">
+              <strong>&lt;15</strong><span>MB</span>
+              <small data-i18n="stat_light">Sıfır Yük</small>
+            </div>
+          </div>
+          <p class="hero-hint" data-i18n="hero_bg_hint">💡 İpucu: Arka plandaki uçan kristallere tıklayarak parçalayabilirsin!</p>
+        </div>
+
+        <!-- 3D Floating Mobile Showcase Mockup -->
+        <div class="hero-phone-wrap" data-reveal="left" data-delay="150">
+          <div class="phone-tilt-stage" id="hero-phone">
+            <div class="phone-bezel">
+              <div class="phone-notch"></div>
+              <div class="phone-screen-preview">
+                <canvas id="hero-preview-canvas" width="320" height="580"></canvas>
+                <div class="phone-hud-overlay">
+                  <div class="hud-top">
+                    <span class="hud-score">12,480</span>
+                    <span class="hud-zone">NEON BOŞLUK</span>
+                  </div>
+                  <div class="hud-float-chips">
+                    <span class="chip chip-cyan">x5 MULTI-BALL</span>
+                    <span class="chip chip-gold">★ SURGE FEVER</span>
+                    <span class="chip chip-green">+15 TOP KALKAN</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span data-i18n="scroll_down">KEŞFETMEK İÇİN KAYDIR</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: HYBRID CORE FEATURES -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow" data-i18n="feat_eyebrow">SMASH HIT × BALLZ HİBRİT MEKANİĞİ</span>
+          <h2 data-i18n="feat_title">Her Atış Strateji, Her Kırılış Senfoni</h2>
+          <p data-i18n="feat_sub">Telefonu yormayan prosedürel fizik motoru ve sıfır harici varlık mimarisiyle saatlerce süren saf arcade akışı.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="glass-card tilt-card" data-reveal="up" data-delay="0">
+            <div class="card-icon">◈</div>
+            <h3 data-i18n="f1_title">Çoklu Top Kombo (x1 → x5)</h3>
+            <p data-i18n="f1_desc">Kristal prizmaları kaçırmadan vur, pentatonik armonilerle seri yap ve tek dokunuşta 5 paralel top fırlat.</p>
+          </article>
+          <article class="glass-card tilt-card" data-reveal="up" data-delay="80">
+            <div class="card-icon">◫</div>
+            <h3 data-i18n="f2_title">Numaralı Bloklar &amp; Sekme</h3>
+            <p data-i18n="f2_desc">2 ila 28+ canlı cam blokları kır. Duvarlardan seken toplarla (Ricochet) yan kristalleri de zincirleme indir.</p>
+          </article>
+          <article class="glass-card tilt-card" data-reveal="up" data-delay="160">
+            <div class="card-icon">✦</div>
+            <h3 data-i18n="f3_title">Patlayıcı Küpler &amp; Dönen Bariyer</h3>
+            <p data-i18n="f3_desc">Turuncu patlayıcı küpü vur, 5.2m yarıçaplı şok dalgasıyla yüksek canlı duvarları tek seferde havaya uçur.</p>
+          </article>
+          <article class="glass-card tilt-card" data-reveal="up" data-delay="240">
+            <div class="card-icon">⚡</div>
+            <h3 data-i18n="f4_title">Surge Fever Aşırı Yük</h3>
+            <p data-i18n="f4_desc">Fever barını %100 doldur; sınırsız ücretsiz delici toplar, 2× atış hızı ve 2× skor yağmuru başlasın.</p>
+          </article>
+          <article class="glass-card tilt-card" data-reveal="up" data-delay="320">
+            <div class="card-icon">☠</div>
+            <h3 data-i18n="f5_title">Bölge Koruyucusu Boss'lar</h3>
+            <p data-i18n="f5_desc">Her 250 metrede dönen kalkanlı Boss arenası açılır. Zafer kazandığında +15 ◆ Kristal ve yeni Checkpoint açılır.</p>
+          </article>
+          <article class="glass-card tilt-card" data-reveal="up" data-delay="400">
+            <div class="card-icon">▶</div>
+            <h3 data-i18n="f6_title">Ödüllü Reklamla Devam Et</h3>
+            <p data-i18n="f6_desc">Topların bittiğinde 5sn'lik "Devam Et?" şansı: reklam izleyip +15 Top, 3sn Kalkan ve Yavaş Çekim ile dön.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 5-ZONE SCROLL JOURNEY & DIFFICULTY CURVE -->
+    <section id="zones" class="section zones-section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow" data-i18n="zone_eyebrow">KAYDIRDIKÇA DEĞİŞEN DÜNYA</span>
+          <h2 data-i18n="zone_title">5 Bölge. Zorunlu Tükenme Eğrisi.</h2>
+          <p data-i18n="zone_sub">Bölgeler arasında kaydırırken sitenin ve arka plan tünelinin rengi gerçek zamanlı değişir; hız ve blok dayanıklılığı seni hataya zorlar.</p>
+        </div>
+
+        <div class="zone-timeline">
+          <button class="zone-card active" type="button" data-zone="0" data-reveal="up" data-delay="0">
+            <span class="zone-num">01 • 0m</span>
+            <h3 data-i18n="z1_name">Buzul Tüneli</h3>
+            <p data-i18n="z1_desc">11 m/s • Blok HP 1-2 • +3 Top/Kristal</p>
+          </button>
+          <button class="zone-card" type="button" data-zone="1" data-reveal="up" data-delay="70">
+            <span class="zone-num">02 • 250m</span>
+            <h3 data-i18n="z2_name">Kehribar Tapınak</h3>
+            <p data-i18n="z2_desc">15 m/s • Hareketli Kapılar • Dönen Bariyerler</p>
+          </button>
+          <button class="zone-card" type="button" data-zone="2" data-reveal="up" data-delay="140">
+            <span class="zone-num">03 • 500m</span>
+            <h3 data-i18n="z3_name">Zümrüt Mahzen</h3>
+            <p data-i18n="z3_desc">19 m/s • Obsidyen Sütunlar • Blok HP 3-6</p>
+          </button>
+          <button class="zone-card" type="button" data-zone="3" data-reveal="up" data-delay="210">
+            <span class="zone-num">04 • 750m</span>
+            <h3 data-i18n="z4_name">Neon Boşluk</h3>
+            <p data-i18n="z4_desc">23 m/s • Blok HP 5-10 • Yüksek Tempo</p>
+          </button>
+          <button class="zone-card" type="button" data-zone="4" data-reveal="up" data-delay="280">
+            <span class="zone-num">05 • 1000m+</span>
+            <h3 data-i18n="z5_name">Kızıl Aşırı Yük</h3>
+            <p data-i18n="z5_desc">28-36 m/s • +2 Top Kıtlığı • Zorunlu Hata</p>
+          </button>
+        </div>
+
+        <!-- Animated Difficulty Curve SVG -->
+        <div class="curve-panel glass-card" data-reveal="up" data-delay="150">
+          <div class="curve-head">
+            <h3 data-i18n="curve_title">Mühendislik Dengesi: Hız &amp; Top Kıtlığı Eğrisi</h3>
+            <span class="mono-tag">0m → 1800m</span>
+          </div>
+          <svg class="difficulty-svg" viewBox="0 0 800 220" role="img" aria-label="Zorluk Eğrisi">
+            <defs>
+              <linearGradient id="curveGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38e8ff" />
+                <stop offset="35%" stop-color="#ffb838" />
+                <stop offset="65%" stop-color="#45ff9e" />
+                <stop offset="100%" stop-color="#ff3858" />
+              </linearGradient>
+            </defs>
+            <line x1="50" y1="185" x2="760" y2="185" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+            <line x1="50" y1="120" x2="760" y2="120" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6" />
+            <line x1="50" y1="55" x2="760" y2="55" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6" />
+            <path id="curve-path-speed" class="curve-line" d="M 50 165 C 200 155, 360 110, 520 68 C 630 40, 710 30, 760 24" fill="none" stroke="url(#curveGrad)" stroke-width="4.5" stroke-linecap="round" />
+            <path id="curve-path-ammo" class="curve-line-dashed" d="M 50 70 L 520 70 C 570 70, 595 142, 760 155" fill="none" stroke="#ffd24c" stroke-width="2.5" stroke-dasharray="7 6" />
+            <text x="55" y="205" fill="#9fb5d1" font-size="12">0m (11 m/s)</text>
+            <text x="235" y="205" fill="#9fb5d1" font-size="12">500m (18 m/s)</text>
+            <text x="465" y="205" fill="#9fb5d1" font-size="12">1000m (+2 Top)</text>
+            <text x="680" y="205" fill="#ff788e" font-size="12">1750m (32+ m/s)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE PLAYABLE MINI-DEMO -->
+    <section id="demo" class="section demo-section">
+      <div class="container demo-grid">
+        <div class="demo-info" data-reveal="right">
+          <span class="eyebrow" data-i18n="demo_eyebrow">İNTERAKTİF ÖNİZLEME</span>
+          <h2 data-i18n="demo_title">Tarayıcıda Hemen Oyna</h2>
+          <p data-i18n="demo_desc">
+            Sağdaki ekrana tıkla veya dokun: yaklaşan camgöbeği kristalleri kırıp <strong>+3 Top</strong> topla, numaralı blokları parçala, turuncu <strong>✦ Patlayıcı Küpleri</strong> patlat ve toplar sıfırlandığında <strong>Reklam İzleyerek Devam Et (+15 Top)</strong> akışını bizzat dene!
+          </p>
+          <ul class="demo-legend">
+            <li><span class="dot dot-cyan"></span><span data-i18n="leg_prism">Kristal Prizma: +3 Top &amp; Kombo</span></li>
+            <li><span class="dot dot-amber"></span><span data-i18n="leg_block">Numaralı Blok: Vur &amp; Parçala</span></li>
+            <li><span class="dot dot-orange"></span><span data-i18n="leg_boom">Patlayıcı Küp (✦): Alan Hasarı</span></li>
+            <li><span class="dot dot-green"></span><span data-i18n="leg_revive">0 Topta: 3sn Ödüllü Reklamla +15 Top</span></li>
+          </ul>
+          <button id="demo-restart-external" class="btn-ghost" type="button" data-i18n="demo_reset">↻ Demoyu Sıfırla</button>
+        </div>
+
+        <div class="demo-device-wrap" data-reveal="left">
+          <div class="demo-phone-frame">
+            <div class="demo-top-bar">
+              <div><small data-i18n="hud_score">SKOR</small><strong id="demo-score">0</strong></div>
+              <div class="demo-fever-wrap">
+                <div class="demo-fever-track"><div id="demo-fever-fill" class="demo-fever-fill"></div></div>
+                <small id="demo-fever-text">FEVER 0%</small>
+              </div>
+              <div><small data-i18n="hud_mult">SERİ</small><strong id="demo-mult">x1</strong></div>
+            </div>
+
+            <canvas id="mini-game-canvas" width="340" height="520"></canvas>
+
+            <div class="demo-bottom-bar">
+              <span class="demo-balls-pill">● <strong id="demo-balls">25</strong> <span data-i18n="hud_balls">TOP</span></span>
+              <span id="demo-status-pill" class="demo-status-pill" data-i18n="demo_tap">NİŞAN AL &amp; TIKLA</span>
+            </div>
+
+            <!-- Simulated Revive Modal inside Mini-Demo -->
+            <div id="demo-revive-modal" class="demo-modal hidden">
+              <h4 data-i18n="rev_title">DEVAM ET?</h4>
+              <p data-i18n="rev_sub">Topların tükendi! Reklamla kaldığın yerden dön.</p>
+              <button id="demo-watch-ad-btn" class="btn-revive" type="button" data-i18n="rev_btn">▶ REKLAM İZLE (+15 TOP)</button>
+              <button id="demo-skip-revive-btn" class="btn-skip" type="button" data-i18n="rev_skip">Tekrar Oyna</button>
+            </div>
+
+            <!-- Simulated 3s Ad Overlay inside Mini-Demo -->
+            <div id="demo-ad-modal" class="demo-modal hidden">
+              <h4 data-i18n="ad_title">ÖDÜLLÜ REKLAM</h4>
+              <p id="demo-ad-countdown" class="ad-timer-big">3s</p>
+              <div class="ad-progress-track"><div id="demo-ad-bar" class="ad-progress-bar"></div></div>
+              <small data-i18n="ad_wait">Ödül hazırlanıyor...</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BOSS BATTLES & 1v1 ARENA -->
+    <section id="arena" class="section">
+      <div class="container arena-grid">
+        <div class="boss-card glass-card" data-reveal="right">
+          <div class="card-head-row">
+            <span class="eyebrow" data-i18n="boss_eyebrow">250M BÖLGE FİNALİ</span>
+            <span class="tag-crimson">BOSS ARENA</span>
+          </div>
+          <h3 data-i18n="boss_heading">Dönen Kalkanlı Bölge Koruyucusu</h3>
+          <canvas id="boss-preview-canvas" width="440" height="250"></canvas>
+          <p data-i18n="boss_desc">Önce yörüngedeki kalkan bloklarını kır, ardından çekirdeğe odaklan. Saldırı uyarısı dolduğunda fırlatılan duvarı parçala ve +15 ◆ Kristal ödülünü kap!</p>
+        </div>
+
+        <div class="pvp-card glass-card" data-reveal="left">
+          <div class="card-head-row">
+            <span class="eyebrow" data-i18n="pvp_eyebrow">CANLI MULTIPLAYER</span>
+            <span class="tag-cyan">QUICK MATCH &amp; LAN UDP</span>
+          </div>
+          <h3 data-i18n="pvp_heading">90sn 1v1 Arena &amp; Sabotaj</h3>
+          <div class="pvp-versus-box">
+            <div class="pvp-side">
+              <span class="avatar-dot av-cyan"></span>
+              <div>
+                <strong data-i18n="pvp_you">SEN</strong>
+                <small>1,480 ELO • Elmas</small>
+              </div>
+              <span class="pvp-score" id="pvp-demo-you">4,820</span>
+            </div>
+            <div class="tug-track">
+              <div class="tug-fill" id="pvp-tug-fill"></div>
+            </div>
+            <div class="pvp-side pvp-right">
+              <span class="pvp-score rival" id="pvp-demo-rival">4,190</span>
+              <div>
+                <strong>MertNova</strong>
+                <small>1,445 ELO • Elmas</small>
+              </div>
+              <span class="avatar-dot av-pink"></span>
+            </div>
+          </div>
+          <div class="pvp-sabotage-banner" id="pvp-sabotage-banner" data-i18n="pvp_sab">
+            ⚔ x4 Kombo veya Surge Fever → Rakip koridoruna Sabotaj Bloğu yollar!
+          </div>
+          <p data-i18n="pvp_desc">Tek dokunuşla ELO eşleşmesine gir veya aynı Wi-Fi ağında gerçek UDP soketleri (47777 ↔ 47778) üzerinden arkadaşınla yarış.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: LONG-TERM META, UPGRADES, SKINS & LEADERBOARD -->
+    <section id="meta" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow" data-i18n="meta_eyebrow">SAATLERCE OYNANABİLİRLİK</span>
+          <h2 data-i18n="meta_title">Derin İlerleme &amp; Rekabet Ekosistemi</h2>
+        </div>
+
+        <div class="meta-grid">
+          <div class="glass-card" data-reveal="up" data-delay="0">
+            <h3 data-i18n="lab_title">Geliştirme Laboratuvarı (Sv.1 → Sv.5)</h3>
+            <div class="upgrade-bars">
+              <div class="up-row"><span data-i18n="up1">Başlangıç Topları (+15'e kadar)</span><div class="pips">●●●●○</div></div>
+              <div class="up-row"><span data-i18n="up2">Kritik Vuruş 2× (%30'a kadar)</span><div class="pips">●●●○○</div></div>
+              <div class="up-row"><span data-i18n="up3">Altın Prizma Şansı (+6 Top)</span><div class="pips">●●●●●</div></div>
+              <div class="up-row"><span data-i18n="up4">Güç &amp; Surge Fever Süresi</span><div class="pips">●●●○○</div></div>
+              <div class="up-row"><span data-i18n="up5">Çarpışma Zırhı (-5 Ceza)</span><div class="pips">●●●●○</div></div>
+            </div>
+          </div>
+
+          <div class="glass-card" data-reveal="up" data-delay="100">
+            <h3 data-i18n="skins_title">8 Top Kostümü (Apex Rainbow Dahil)</h3>
+            <div class="skins-showcase">
+              <button class="skin-chip selected" type="button" data-skin-color="#d6e6f5"><span class="swatch" style="background:#d6e6f5"></span><small>Classic</small></button>
+              <button class="skin-chip" type="button" data-skin-color="#33f2ff"><span class="swatch" style="background:#33f2ff"></span><small>Plasma</small></button>
+              <button class="skin-chip" type="button" data-skin-color="#ffd140"><span class="swatch" style="background:#ffd140"></span><small>Solar</small></button>
+              <button class="skin-chip" type="button" data-skin-color="#3df594"><span class="swatch" style="background:#3df594"></span><small>Emerald</small></button>
+              <button class="skin-chip" type="button" data-skin-color="#cceeff"><span class="swatch" style="background:#cceeff"></span><small>Frost</small></button>
+              <button class="skin-chip" type="button" data-skin-color="#ff4257"><span class="swatch" style="background:#ff4257"></span><small>Crimson</small></button>
+              <button class="skin-chip" type="button" data-skin-color="#d94dff"><span class="swatch" style="background:#d94dff"></span><small>Void</small></button>
+              <button class="skin-chip" type="button" data-skin-color="rainbow"><span class="swatch swatch-rainbow"></span><small>Apex</small></button>
+            </div>
+            <p class="skin-note" data-i18n="skins_note">Kostüme tıkla ve arka plan parlaklığını test et! 7 Günlük Giriş Takvimi, 3 Eşzamanlı Görev ve 8 Başarım seni bekliyor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: DOWNLOAD & PRE-REGISTER CTA -->
+    <section id="download" class="section download-section">
+      <div class="container">
+        <div class="cta-banner glass-card" data-reveal="up">
+          <span class="eyebrow" data-i18n="dl_eyebrow">ANDROID • iOS • UNITY PAKETİ</span>
+          <h2 data-i18n="dl_title">Shatter Surge'a Katıl</h2>
+          <p data-i18n="dl_sub">Yeni sezon turnuvalarından ve erken erişim ödüllerinden haberdar olmak için kaydol veya Unity projesini hemen aç.</p>
+
+          <div class="store-badges">
+            <a href="#demo" class="store-btn">▶ Google Play <small>(Android 7.0+)</small></a>
+            <a href="#demo" class="store-btn"> App Store <small>(iOS 14+)</small></a>
+            <span class="store-btn store-unity">◈ ShatterSurge.unitypackage <small>(69 KB)</small></span>
+          </div>
+
+          <form id="prereg-form" class="prereg-form">
+            <input id="prereg-email" type="email" required placeholder="ornek@mail.com" data-i18n-placeholder="email_ph" />
+            <button type="submit" class="btn-primary" data-i18n="prereg_btn">ÖN KAYIT OL (+50 ◆)</button>
+          </form>
+          <div id="prereg-toast" class="prereg-toast hidden" data-i18n="prereg_ok">✓ Kaydın alındı! Lansmanda +50 Kristal hesabına tanımlanacak.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>◆ SHATTER SURGE v3.0</span>
+      <span data-i18n="footer_copy">Unity 2022.3 / Unity 6 • Sıfır Harici Dosya • 60 FPS Mobil Mimari</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
